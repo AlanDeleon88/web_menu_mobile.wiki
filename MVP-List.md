@@ -9,9 +9,15 @@
 ## 3. SubMenuItems
 - Logged in user can create new submenu items for any submenu they own, along with edit / delete.
 - CRUD for an items price, name, and previewImage.
+- users can see a list of ingredients for the sub menu item.
+- users can see the tags for the sub menu item.
+- users can browse through images of each sub menu item.
+- users can add sub menu item to card.
+- users can add notes / modifications to the sub-items before sending to cart.
 
 ## 4. Tags
-- Logged in users should be able to create new Tags 
+- Logged in users are able to create / update / delete Tags for their menu.
+- Logged in users can create associations for tags and sub menu items.
 
 ## 5. Cart / Current Order
 

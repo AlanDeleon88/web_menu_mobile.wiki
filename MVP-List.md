@@ -20,7 +20,13 @@
 - Logged in users can create associations for tags and sub menu items.
 
 ## 5. Cart / Current Order
+- users can add or subtract quantity from an item in a cart. if an item goes from 1 to 0, it will remove the item.
+- users will be able to see the item, and its modifications and additional price per item.
+- users will be able to see the total price before tax.
+- users can open and view their cart no matter where they are in the site.
 
 ## 6. Search function
+- users can search for specific items or tags
+- search bar will be able to display searches for both item names and tags.
 
 

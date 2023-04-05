@@ -66,7 +66,7 @@ user's information.
   - Status Code: 200
   - Headers:
     - Content-Type: application/json
-  - Body: 
+  - Body:
       ```json
     {
       "id" : 1
@@ -74,7 +74,7 @@ user's information.
       "lastName": "Smith",
       "username": "jsmith",
       "email": "john.smith@gmail.com",
-      "menus" : [],  
+      "menus" : [],
     }
     ```
 
@@ -120,7 +120,7 @@ user's information.
   -Method: Post
   -URL : /auth/login
   - Body:
-  - Body: 
+  - Body:
       ```json
     {
       "email" : "john.smith@gmail.com",
@@ -135,18 +135,18 @@ user's information.
     ```json
             "user" : {
                     "id" : 1
-                    "first_name" : "John" 
+                    "first_name" : "John"
                     "last_name"  : "Smith"
                     "username" : "Jsmhiz"
                     "email" : "Jsmix@gmail.com"
                     "menus" : [
                                  {
-                                     "id" : 1  
+                                     "id" : 1
                                      "name" : "huku"
                                      "user_id" : 1
                                  }
                               ]
-                             
+
       }
     ```
 
@@ -206,7 +206,7 @@ Returns all users.
   - Body: none
 - Successful Response
   - Status code: 200
-  - Headers: 
+  - Headers:
     - Content-Type: application/json
   -Body:
     ```json
@@ -238,18 +238,18 @@ Returns all users.
     ```json
             "user" : {
                     "id" : 1
-                    "first_name" : "John" 
+                    "first_name" : "John"
                     "last_name"  : "Smith"
                     "username" : "Jsmhiz"
                     "email" : "Jsmix@gmail.com"
                     "menus" : [
                                  {
-                                     "id" : 1  
+                                     "id" : 1
                                      "name" : "huku"
                                      "user_id" : 1
                                  }
                               ]
-                                 
+
       }
     ```
 - Error Response: Can't find user
@@ -267,7 +267,7 @@ Returns all menus.
   - Body: none
 - Successful Response
   - Status code: 200
-  - Headers: 
+  - Headers:
     - Content-Type: application/json
   -Body:
     ```json
@@ -292,12 +292,12 @@ Returns all menus.
   - Body: none
 - Successful Response
   - Status code: 200
-  - Headers: 
+  - Headers:
     - Content-Type: application/json
   -Body:
     ```json
      {
-       "menu": 
+       "menu":
                 {
                   "id" : 1,
                   "name" : 'huku',
@@ -306,7 +306,23 @@ Returns all menus.
      }
 
     ```
+- Error response: menu not found
+
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "not found",
+      "statusCode": 404,
+      "errors": {
+        "name": "Menu not found with that id"
+      }
+    }
 ## Create a new menu
+
 - Require Authentication : true
 - Require Authorization: true
 - Request
@@ -324,7 +340,7 @@ Returns all menus.
 
 - Successful Response
   - Status code: 201
-  - Headers: 
+  - Headers:
     - Content-Type: application/json
     -Body:
 ```
@@ -370,7 +386,7 @@ Returns all menus.
 
 - Successful Response
   - Status code: 201
-  - Headers: 
+  - Headers:
     - Content-Type: application/json
     -Body:
 ```
@@ -408,7 +424,7 @@ Returns all menus.
 
 - Successful Response
   - Status code: 201
-  - Headers: 
+  - Headers:
     - Content-Type: application/json
     -Body:
 ```
@@ -433,8 +449,8 @@ Returns all menus.
       }
     }
     ```
-### get all menu sub-menus
-Returns all menus.
+### get all menu's sub-menus
+Returns all sub menus of a menu.
 - Require Authentication : true
 - Request
   - Method : GET
@@ -442,12 +458,12 @@ Returns all menus.
   - Body: none
 - Successful Response
   - Status code: 200
-  - Headers: 
+  - Headers:
     - Content-Type: application/json
   -Body:
     ```json
      {
-       "sub_menus": 
+       "sub_menus":
                 [
                    {
                       "id" : 1,
@@ -455,10 +471,106 @@ Returns all menus.
                       "menu_id" : 1,
                       "description" : 'Small bites to be shared'
                   },
-                  {...}
+                  {'...'}
                 ]
      }
 
     ```
+- Error response: not found
+
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "menu not found",
+      "statusCode": 404,
+      "errors": {
+        "message": "menu not found"
+      }
+    }
+    ```
+### Add a sub-menu to menu
+- Require Authentication : true
+- Require Authorization : true
+- Request
+  - Method : POST
+  - URL: /menus/:id
+  - Body: none
+- Successful Response
+  - Status code: 200
+  - Headers:
+    - Content-Type: application/json
+  -Body:
+    ```json
+     {
+       "sub_menu":
+                {
+                  "id" : 2,
+                  "name" : 'House Rolls',
+                  "description" : 'House Specialty rolls, bigger than classic rolls.'
+                  "user_id" : 1
+                }
+     }
+
+    ```
+- Error response: Form validation errors
+
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Form validation errors",
+      "statusCode": 404,
+      "errors": {
+        "name": "Name required"
+      }
+    }
 ## Sub Menus
 
+### Get sub_menu by id
+Returns a specific sub menu through its id
+- Require Authentication : true
+- Request
+  - Method : GET
+  - URL: /sub_menus/:id
+  - Body: none
+- Successful Response
+  - Status code: 200
+  - Headers:
+    - Content-Type: application/json
+  -Body:
+    ```json
+     {
+       "sub_menu":
+                {
+                  "id" : 1,
+                  "name" : 'appetizers',
+                  "menu_id" : 1,
+                  "description": 'dishes to share',
+                  "user_id" : 1
+                }
+     }
+
+    ```
+- Error response: menu not found
+
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "not found",
+      "statusCode": 404,
+      "errors": {
+        "name": "sub-menu not found with that id"
+      }
+    }
+### Edit a sub menu

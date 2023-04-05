@@ -275,7 +275,7 @@ Returns all menus.
        "menus": [
                 {
                   "id" : 1,
-                  "name" : 'huku',
+                  "name" : "huku",
                   "user_id" : 1
                 },
                  {...}
@@ -300,7 +300,7 @@ Returns all menus.
        "menu":
                 {
                   "id" : 1,
-                  "name" : 'huku',
+                  "name" : "huku",
                   "user_id" : 1
                 }
      }
@@ -321,7 +321,7 @@ Returns all menus.
         "name": "Menu not found with that id"
       }
     }
-## Create a new menu
+### Create a new menu
 
 - Require Authentication : true
 - Require Authorization: true
@@ -332,8 +332,8 @@ Returns all menus.
 ```
 {
     user_id : 1,
-    name : 'huku'
-    description : 'optional'
+    name : "huku"
+    description : "optional"
 }
 
 ```
@@ -347,8 +347,8 @@ Returns all menus.
 {
     id : 1,
     user_id : 1,
-    name : 'huku'
-    description : 'optional'
+    name : "huku"
+    description : "optional"
 }
 
 ```
@@ -378,8 +378,8 @@ Returns all menus.
 ```
 {
     user_id : 1,
-    name : 'huku EDITED'
-    description : 'optional EDITED'
+    name : "huku EDITED"
+    description : "optional EDITED"
 }
 
 ```
@@ -393,8 +393,8 @@ Returns all menus.
 {
     id : 1,
     user_id : 1,
-    name : 'huku EDITED'
-    description : 'optional EDITED'
+    name : "huku EDITED"
+    description : "optional EDITED"
 }
 
 ```
@@ -429,7 +429,7 @@ Returns all menus.
     -Body:
 ```
 {
-    'message' : 'menu successfully deleted'
+    "message" : "menu successfully deleted"
 }
 
 ```
@@ -550,9 +550,9 @@ Returns a specific sub menu through its id
        "sub_menu":
                 {
                   "id" : 1,
-                  "name" : 'appetizers',
+                  "name" : "appetizers",
                   "menu_id" : 1,
-                  "description": 'dishes to share',
+                  "description": "dishes to share",
                   "user_id" : 1
                 }
      }

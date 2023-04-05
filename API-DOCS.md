@@ -275,7 +275,7 @@ Returns all menus.
        "menus": [
                 {
                   "id" : 1,
-                  "name" : huku,
+                  "name" : 'huku',
                   "user_id" : 1
                 },
                  {...}
@@ -300,9 +300,165 @@ Returns all menus.
        "menu": 
                 {
                   "id" : 1,
-                  "name" : huku,
+                  "name" : 'huku',
                   "user_id" : 1
                 }
      }
 
     ```
+## Create a new menu
+- Require Authentication : true
+- Require Authorization: true
+- Request
+  - Method : POST
+  - URL: /menus
+    -Body:
+```
+{
+    user_id : 1,
+    name : 'huku'
+    description : 'optional'
+}
+
+```
+
+- Successful Response
+  - Status code: 201
+  - Headers: 
+    - Content-Type: application/json
+    -Body:
+```
+{
+    id : 1,
+    user_id : 1,
+    name : 'huku'
+    description : 'optional'
+}
+
+```
+- Error response: Form validation errors
+
+  - Status Code: 403
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Form validation error",
+      "statusCode": 403,
+      "errors": {
+        "name": "Name is required"
+      }
+    }
+    ```
+### Editing an existing menu
+- Require Authentication : true
+- Require Authorization: true, User must own the menu to be edited. IE User.id === Menu.user_id
+- Request
+  - Method : Put
+  - URL: /menus/:id
+    -Body:
+```
+{
+    user_id : 1,
+    name : 'huku EDITED'
+    description : 'optional EDITED'
+}
+
+```
+
+- Successful Response
+  - Status code: 201
+  - Headers: 
+    - Content-Type: application/json
+    -Body:
+```
+{
+    id : 1,
+    user_id : 1,
+    name : 'huku EDITED'
+    description : 'optional EDITED'
+}
+
+```
+- Error response: Form validation errors
+
+  - Status Code: 403
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Form validation error",
+      "statusCode": 403,
+      "errors": {
+        "name": "Name is required"
+      }
+    }
+    ```
+### Delete an existing menu
+- Require Authentication : true
+- Require Authorization: true, User must own the menu to be deleted. IE User.id === Menu.user_id
+- Request
+  - Method : DELETE
+  - URL: /menus/:id
+    -Body: None
+
+- Successful Response
+  - Status code: 201
+  - Headers: 
+    - Content-Type: application/json
+    -Body:
+```
+{
+    'message' : 'menu successfully deleted'
+}
+
+```
+- Error response: not found
+
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "menu not found",
+      "statusCode": 404,
+      "errors": {
+        "message": "menu not found"
+      }
+    }
+    ```
+### get all menu sub-menus
+Returns all menus.
+- Require Authentication : true
+- Request
+  - Method : GET
+  - URL: /menus/:id/sub_menus
+  - Body: none
+- Successful Response
+  - Status code: 200
+  - Headers: 
+    - Content-Type: application/json
+  -Body:
+    ```json
+     {
+       "sub_menus": 
+                [
+                   {
+                      "id" : 1,
+                      "name" : 'appetizers',
+                      "menu_id" : 1,
+                      "description" : 'Small bites to be shared'
+                  },
+                  {...}
+                ]
+     }
+
+    ```
+## Sub Menus
+

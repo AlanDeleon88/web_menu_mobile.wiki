@@ -257,3 +257,52 @@ Returns all users.
   ```json
     {"error" : "unable to find a user with that id"}
   ```
+## Menus
+### Get all menus
+Returns all menus.
+- Require Authentication : true
+- Request
+  - Method : GET
+  - URL: /menus
+  - Body: none
+- Successful Response
+  - Status code: 200
+  - Headers: 
+    - Content-Type: application/json
+  -Body:
+    ```json
+     {
+       "menus": [
+                {
+                  "id" : 1,
+                  "name" : huku,
+                  "user_id" : 1
+                },
+                 {...}
+              ]
+     }
+
+    ```
+### Get menu by Id
+Returns all menus.
+- Require Authentication : true
+- Request
+  - Method : GET
+  - URL: /menus/:id
+  - Body: none
+- Successful Response
+  - Status code: 200
+  - Headers: 
+    - Content-Type: application/json
+  -Body:
+    ```json
+     {
+       "menu": 
+                {
+                  "id" : 1,
+                  "name" : huku,
+                  "user_id" : 1
+                }
+     }
+
+    ```

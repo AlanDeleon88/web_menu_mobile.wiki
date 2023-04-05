@@ -278,7 +278,7 @@ Returns all menus.
                   "name" : "huku",
                   "user_id" : 1
                 },
-                 {...}
+                 {"..."}
               ]
      }
 

@@ -467,11 +467,11 @@ Returns all sub menus of a menu.
                 [
                    {
                       "id" : 1,
-                      "name" : 'appetizers',
+                      "name" : "appetizers",
                       "menu_id" : 1,
-                      "description" : 'Small bites to be shared'
+                      "description" : "Small bites to be share"
                   },
-                  {'...'}
+                  {"..."}
                 ]
      }
 
@@ -509,8 +509,8 @@ Returns all sub menus of a menu.
        "sub_menu":
                 {
                   "id" : 2,
-                  "name" : 'House Rolls',
-                  "description" : 'House Specialty rolls, bigger than classic rolls.'
+                  "name" : "House Rolls",
+                  "description" : "House Specialty rolls, bigger than classic rolls."
                   "user_id" : 1
                 }
      }
